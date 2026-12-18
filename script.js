@@ -54,7 +54,7 @@
     });
   });
 
-  // Discount code input (40% off -> pay 60%: 5,970 / $5.40)
+  // Discount code input (60% off -> pay 40%: 3,980 / $3.60)
   const discountInput = document.getElementById('discountCodeInput');
   const applyDiscountBtn = document.getElementById('applyDiscountBtn');
   const discountFeedback = document.getElementById('discountFeedback');
@@ -64,7 +64,7 @@
   const primaryBankBox = document.getElementById('primaryBankBox');
   const secondaryBankBox = document.getElementById('secondaryBankBox');
 
-  const VALID_DISCOUNT_CODES = new Set(['BM40%D', 'BM40', 'BMF40']);
+  const VALID_DISCOUNT_CODES = new Set(['BM60%D', 'BM60', 'BMF60']);
 
   const applyDiscount = () => {
     if (!discountInput || !discountFeedback) return;
@@ -76,25 +76,25 @@
     if (VALID_DISCOUNT_CODES.has(rawCode)) {
       if (checkoutPriceDisplay) {
         checkoutPriceDisplay.innerHTML =
-          '<span class="price-original">$9 {9,950 }</span><strong>$5.40 {5,970 }</strong>';
+          '<span class="price-original">$9 {9,950 }</span><strong>$3.60 {3,980 }</strong>';
       }
       if (directPayLine) {
         directPayLine.innerHTML =
-          '40% discount applied! Make direct payment of <strong>5,970</strong> (60%) - here';
+          '60% discount applied! Make direct payment of <strong>3,980</strong> - here';
       }
       if (secondaryDirectPayLine) {
         secondaryDirectPayLine.innerHTML =
-          '….make direct payment of <strong>5,970</strong> (40% off) - here';
+          '….make direct payment of <strong>3,980</strong> (60% off) - here';
       }
       if (primaryBankBox) primaryBankBox.classList.add('bank-box--discounted');
       if (secondaryBankBox) secondaryBankBox.classList.add('bank-box--discounted');
 
       discountFeedback.textContent =
-        '40% discount applied! You pay 60% (5,970 / $5.40). Complete your bank transfer below.';
+        '60% discount applied! You pay 3,980 ($3.60). Complete your bank transfer below.';
       discountFeedback.classList.add('discount-feedback--success');
     } else {
       discountFeedback.textContent =
-        'Invalid discount code. Enter BM40%D for 40% off (pay 5,970).';
+        'Invalid discount code. Enter BM60%D for 60% off (pay 3,980).';
       discountFeedback.classList.add('discount-feedback--error');
     }
   };
